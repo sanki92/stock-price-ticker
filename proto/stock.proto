@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package stock;
+
+option go_package = "github.com/sanki92/stock-price-ticker/proto;stock";
+
+service StockService {
+    rpc StreamPrices (StockRequest) returns (stream StockPrice);
+}
+
+message StockRequest {
+    string symbol =1;
+}
+
+message StockPrice {
+    string symbol = 1;
+    double price =2;
+    int64 timestamp =3;
+}
